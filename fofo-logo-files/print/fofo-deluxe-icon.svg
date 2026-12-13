@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 52 550 450" width="2200" height="1800"><defs>
+<linearGradient id="fdL" x1="0.2" y1="0" x2="0.7" y2="1"><stop offset="0" stop-color="#1ee0a6"/><stop offset="1" stop-color="#0c9a6c"/></linearGradient>
+<linearGradient id="fdM" x1="0.4" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#3ee47c"/><stop offset="1" stop-color="#0a6a4c"/></linearGradient>
+<linearGradient id="fdR" x1="0.9" y1="0.05" x2="0.15" y2="0.95"><stop offset="0" stop-color="#cdf25a"/><stop offset="0.5" stop-color="#7cc04f"/><stop offset="1" stop-color="#14754a"/></linearGradient>
+</defs><path d="M292 462 C 168 425, 72 334, 76 222 C 80 142, 168 110, 232 150 C 278 232, 300 368, 304 430 C 306 452, 300 462, 292 462 Z" fill="url(#fdL)"/>
+<path d="M302 468 C 232 432, 196 322, 200 222 C 204 122, 258 82, 304 85 C 360 89, 396 140, 396 202 C 396 300, 374 398, 338 452 C 328 468, 318 476, 306 472 Z" fill="url(#fdM)"/>
+<path d="M300 470 C 290 418, 294 302, 330 230 C 368 160, 438 128, 490 135 C 540 143, 562 190, 553 232 C 540 334, 434 420, 345 462 C 326 472, 310 476, 300 470 Z" fill="url(#fdR)"/></svg>
