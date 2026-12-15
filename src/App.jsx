@@ -227,6 +227,12 @@ const SHOP_ALL = [
   { id: "a31", name: "Lip Brush", category: "Face", price: 350, image: realLipBrushImg },
 ];
 
+// ---- Other brands we stock, shown on /shop-other-brands. Prices are in pence.
+// Add an entry like:
+//   { id: "o01", brand: "Brand Name", name: "Product Name", price: 1500, image: someImg, tagline: "Short one-line summary" },
+// and give it a PRODUCT_DETAILS entry (keyed by the same id) for its full detail page. ----
+const OTHER_BRANDS = [];
+
 // ---------- AUTH (Supabase) ----------
 const AUTH_MODAL_EVENT = "fofo-open-auth";
 
@@ -262,6 +268,7 @@ function findProductById(id) {
     BEST_SELLERS.find((p) => p.id === id) ||
     SETS.find((p) => p.id === id) ||
     SHOP_ALL.find((p) => p.id === id) ||
+    OTHER_BRANDS.find((p) => p.id === id) ||
     null
   );
 }
@@ -2080,6 +2087,7 @@ function SiteHeader() {
     { label: "Explore Best Sellers", href: "/best-sellers" },
     { label: "Sets & Kits", href: "/sets-kits" },
     { label: "Shop All", href: "/shop-all" },
+    { label: "Shop Other Brands", href: "/shop-other-brands" },
     { label: "Support", href: "/support" },
   ];
   return (
@@ -2094,7 +2102,7 @@ function SiteHeader() {
             {menuOpen ? <X className="w-4 h-4" strokeWidth={1.5} /> : <Menu className="w-4 h-4" strokeWidth={1.5} />}
           </button>
           <nav className="hidden md:flex items-center gap-6 text-sm text-emerald-950 overflow-x-auto" style={{ scrollbarWidth: "none" }}>
-            {navLinks.map((link) => (
+            {navLinks.slice(0, 4).map((link) => (
               <a key={link.label} href={link.href} className="shrink-0 hover:text-amber-700 transition-colors">
                 {link.label}
               </a>
@@ -2107,7 +2115,15 @@ function SiteHeader() {
           <span className="font-serif text-xl tracking-tight text-emerald-950 whitespace-nowrap">Fofo Deluxe</span>
         </a>
 
-        <div className="flex-1 flex items-center justify-end gap-2">
+        <div className="flex-1 flex items-center justify-end gap-2 min-w-0">
+          {/* The rest of the menu sits on the right so the left side doesn't run into the logo */}
+          <nav className="hidden md:flex items-center gap-6 mr-3 text-sm text-emerald-950 overflow-x-auto" style={{ scrollbarWidth: "none" }}>
+            {navLinks.slice(4).map((link) => (
+              <a key={link.label} href={link.href} className="shrink-0 hover:text-amber-700 transition-colors">
+                {link.label}
+              </a>
+            ))}
+          </nav>
           <div className="relative">
             <button
               type="button"
@@ -2206,6 +2222,7 @@ function SiteFooter() {
               <li><a href="/sets-kits" className="hover:text-amber-700 transition-colors">Bundles</a></li>
               <li><a href="/best-sellers" className="hover:text-amber-700 transition-colors">Best Sellers</a></li>
               <li><a href="/sets-kits" className="hover:text-amber-700 transition-colors">Sets &amp; Kits</a></li>
+              <li><a href="/shop-other-brands" className="hover:text-amber-700 transition-colors">Shop Other Brands</a></li>
             </ul>
           </div>
           <div>
@@ -2395,6 +2412,103 @@ function SetsKitsPage() {
             </div>
           ))}
         </div>
+      </section>
+
+      <SiteFooter />
+      <FloatingWhatsApp />
+    </div>
+  );
+}
+
+// ---- /shop-other-brands ----
+function ShopOtherBrandsPage() {
+  const brands = ["All", ...Array.from(new Set(OTHER_BRANDS.map((p) => p.brand)))];
+  const [activeBrand, setActiveBrand] = useState(() => {
+    const requested = new URLSearchParams(window.location.search).get("brand");
+    return brands.includes(requested) ? requested : "All";
+  });
+  const filtered = activeBrand === "All" ? OTHER_BRANDS : OTHER_BRANDS.filter((p) => p.brand === activeBrand);
+
+  return (
+    <div className="min-h-screen w-full overflow-x-hidden bg-stone-50 text-stone-900 font-sans">
+      <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto:wght@400;500;700&display=swap');
+        .font-serif { font-family: 'Bebas Neue', sans-serif !important; letter-spacing: 0.02em; }
+        .font-sans { font-family: 'Roboto', sans-serif !important; }
+        body { font-family: 'Roboto', sans-serif; }
+        html { scroll-behavior: smooth; }
+      `}</style>
+
+      <div className="bg-emerald-950 text-stone-200 text-xs py-2 overflow-hidden">
+        <div className="flex justify-center gap-2">
+          <span>Free shipping within UK</span>
+        </div>
+      </div>
+
+      <SiteHeader />
+
+      <section className="bg-stone-50">
+        <div className="relative h-[220px] md:h-[320px] overflow-hidden bg-emerald-950 flex items-center justify-center px-5">
+          <h2 className="font-serif text-5xl md:text-7xl text-stone-50 text-center">Shop Other Brands</h2>
+        </div>
+      </section>
+
+      <section className="max-w-6xl mx-auto px-5 py-16 md:py-20">
+        <Reveal className="mb-8">
+          <p className="font-mono text-xs tracking-widest uppercase text-amber-700 mb-3">Handpicked For You</p>
+          <h2 className="font-serif font-bold text-3xl md:text-4xl text-emerald-950 mb-4">Brands We Stock</h2>
+          <p className="text-stone-600 leading-relaxed max-w-lg">
+            Skincare and beauty favourites from other trusted brands, available alongside the Fofo Deluxe range.
+          </p>
+        </Reveal>
+
+        {OTHER_BRANDS.length === 0 ? (
+          <div className="bg-white rounded-2xl border border-emerald-900/10 px-6 py-14 text-center">
+            <h3 className="font-serif text-2xl text-emerald-950 mb-2">New brands coming soon</h3>
+            <p className="text-sm text-stone-500 mb-6">We're adding new products from other brands. Check back shortly.</p>
+            <a href="/shop-all" className="inline-block text-sm font-medium px-6 py-3 rounded-full bg-emerald-950 text-stone-50 hover:bg-emerald-900 transition-colors">
+              Shop Fofo Deluxe
+            </a>
+          </div>
+        ) : (
+          <>
+            {brands.length > 2 && (
+              <div className="flex flex-wrap gap-2 mb-10">
+                {brands.map((brand) => (
+                  <button
+                    key={brand}
+                    onClick={() => setActiveBrand(brand)}
+                    className={`px-4 py-2 rounded-full text-xs font-medium border transition-colors ${
+                      activeBrand === brand
+                        ? "bg-emerald-950 text-stone-50 border-emerald-950"
+                        : "bg-white text-stone-600 border-emerald-900/15 hover:border-emerald-900/40"
+                    }`}
+                  >
+                    {brand}
+                  </button>
+                ))}
+              </div>
+            )}
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+              {filtered.map((product) => (
+                <div key={product.id} className="group flex flex-col bg-white rounded-2xl overflow-hidden border border-emerald-900/10 hover:border-emerald-900/25 transition-colors">
+                  <a href={`/product/${product.id}`} className="aspect-square overflow-hidden block">
+                    <img src={product.image} alt={product.name} className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" />
+                  </a>
+                  <div className="p-3.5 md:p-4 flex flex-col gap-1 flex-1">
+                    <span className="font-mono text-[10px] uppercase tracking-widest text-amber-700">{product.brand}</span>
+                    <a href={`/product/${product.id}`}>
+                      <h3 className="font-serif text-base md:text-lg text-emerald-950 leading-snug hover:text-amber-700 transition-colors">{product.name}</h3>
+                    </a>
+                    {product.tagline && <p className="text-xs text-stone-500 leading-relaxed mb-2 flex-1">{product.tagline}</p>}
+                    <ProductActions item={product} mtClass="mt-1" />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </>
+        )}
       </section>
 
       <SiteFooter />
@@ -2840,6 +2954,7 @@ function ProductDetailPage({ id }) {
   const product = findProductById(id);
   const details = PRODUCT_DETAILS[id];
   const isSet = SETS.some((s) => s.id === id);
+  const isOtherBrand = OTHER_BRANDS.some((p) => p.id === id);
 
   if (!product) {
     return (
@@ -2885,6 +3000,8 @@ function ProductDetailPage({ id }) {
       <div className="max-w-6xl mx-auto px-5 pt-5 text-xs text-stone-400">
         {isSet ? (
           <a href="/sets-kits" className="hover:text-amber-700 transition-colors">Sets &amp; Kits</a>
+        ) : isOtherBrand ? (
+          <a href="/shop-other-brands" className="hover:text-amber-700 transition-colors">Shop Other Brands</a>
         ) : (
           <a href="/shop-all" className="hover:text-amber-700 transition-colors">Shop All</a>
         )}
@@ -2900,8 +3017,8 @@ function ProductDetailPage({ id }) {
 
         {/* Info */}
         <div className="flex flex-col">
-          {(product.category || product.pieces) && (
-            <span className="font-mono text-[11px] uppercase tracking-widest text-amber-700 mb-1">{product.category || product.pieces}</span>
+          {(product.brand || product.category || product.pieces) && (
+            <span className="font-mono text-[11px] uppercase tracking-widest text-amber-700 mb-1">{product.brand || product.category || product.pieces}</span>
           )}
           <h1 className="font-serif text-3xl md:text-4xl text-emerald-950 leading-tight mb-2">{product.name}</h1>
           {product.rating && (
@@ -3108,6 +3225,7 @@ export default function App() {
   if (path === "/best-sellers") return <BestSellersPage />;
   if (path === "/sets-kits") return <SetsKitsPage />;
   if (path === "/shop-all") return <ShopAllPage />;
+  if (path === "/shop-other-brands") return <ShopOtherBrandsPage />;
   if (path === "/support") return <SupportPage />;
   if (path === "/reset-password") return <ResetPasswordPage />;
   if (path.startsWith("/product/")) return <ProductDetailPage id={path.replace("/product/", "")} />;
